@@ -22,7 +22,7 @@
 Before you begin, ensure you have the following prerequisites installed:
 
 -   [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
--   [Visual Studio 2022](https://visualstudio.microsoft.com/) (or another IDE of your choice)
+-   [Visual Studio 2022](https://visualstudio.microsoft.com/)
 -   [SQL Server](https://www.microsoft.com/pt-br/sql-server/sql-server-downloads)
 -   [EF Core Command-Line Tools](https://docs.microsoft.com/pt-br/ef/core/cli/dotnet)
 
