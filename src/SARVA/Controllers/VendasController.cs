@@ -41,7 +41,7 @@ namespace SARVA.Controllers
 
             var listOfData = await query.OrderBy(x => x.id).ToListAsync();
 
-            // Refatorando o cálculo de score para ser mais eficiente
+            // Refatorando o cálculo de score
             var clientesIds = listOfData.Select(v => v.id_cliente).Distinct();
             var clientesParaAtualizar = await _db.Clientes
                                                  .Include(c => c.Venda)
@@ -77,7 +77,7 @@ namespace SARVA.Controllers
             {
                 // Adicionar mensagem de erro para o usuário
                 TempData["ErrorMessage"] = "Cliente ou Empresa não encontrados.";
-                return RedirectToAction("Index", "Home"); // Ou outra página apropriada
+                return RedirectToAction("Index", "Home");
             }
 
             DateTime now = DateTime.Now;
@@ -126,7 +126,6 @@ namespace SARVA.Controllers
                 venda.data_vencimento = model.data_vencimento;
                 venda.data_pagamento = model.data_pagamento;
 
-                // Nota: Editar o nome do cliente aqui é incomum. O ideal seria alterar o id_cliente.
                 if (venda.Cliente != null && model.Cliente != null)
                 {
                     venda.Cliente.nome = model.Cliente.nome;
@@ -229,7 +228,7 @@ namespace SARVA.Controllers
                 return NotFound();
             }
 
-            // Lógica complexa de remoção e atualização de pedidos relacionados
+            // Lógica de remoção e atualização de pedidos relacionados
             var itensPedidoAfetados = await _db.Item_Pedido
                                               .Include(ip => ip.Pedido)
                                               .Where(x => x.id_venda_IV == id)
