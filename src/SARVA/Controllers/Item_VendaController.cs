@@ -113,20 +113,18 @@ namespace SARVA.Controllers
                 query = query.Where(iv => iv.Venda.Cliente.nome.Contains(nomeCliente));
             }
 
-            // 3. MATERIALIZAÇÃO DA CONSULTA: Trazemos os dados do banco para a memória.
+            // 3. Trazemos os dados do banco para a memória.
             //    A partir daqui, 'itensDisponiveis' é uma List<Item_Venda>, não mais uma IQueryable.
             var itensDisponiveis = await query.ToListAsync();
 
-            // 4. PROCESSAMENTO EM MEMÓRIA: Agora que os dados estão em uma lista C#,
-            //    podemos usar a lógica com a tupla sem problemas.
+            // 4. Agora que os dados estão em uma lista, podemos usar a lógica com a tupla sem problemas.
             var itensParaCatalogo = itensDisponiveis
                 .Select(item => new CatalogoItemVendaViewModel
                 {
                     ItemVenda = item,
-                    // Esta linha agora funciona, pois não está mais sendo traduzida para SQL.
                     EstaNoPedidoAtual = itensNoPedidoAtualKeys.Contains((item.codigo_produto, item.id_ciclo_produto, item.id_venda))
                 })
-                .ToList(); // Usamos .ToList() aqui, pois a operação já é síncrona.
+                .ToList();
 
             // 5. Montamos o ViewModel principal da página
             var pageViewModel = new CatalogoPageViewModel
