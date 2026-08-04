@@ -5,6 +5,16 @@
 
 ---
 
+## Features
+
+- Manage customer profiles and visually track their payment status (defaulting or not) using colored flags.
+- Register and manage products, associated companies and sales cycles.
+- Track sales to customers and orders placed with suppliers.
+- Generate monthly reports detailing sales, payments received, amounts to pay and total profit.
+- Simulate and apply custom discounts on sales based on the reseller's commission margin.
+
+---
+
 ## Technologies Used
 
 <div align="center">
@@ -81,3 +91,12 @@ The application's main database, which contains SARVA's business rules, needs to
 2.  Connect to the SQL Server instance you specified in the `connSARVA` connection string.
 3.  Open the script file from the `/DatabaseScripts` folder.
 4.  Execute the script. This will create the `SARVA` database with all the necessary tables and relationships.
+
+---
+
+### 4. Running the Application
+Once the database and connection strings are configured, follow these steps to run the application:
+
+1. Open the project solution in Visual Studio 2022 (or your Visual Studio Community edition).
+2. Make sure the Web project is set as the startup project.
+3. Click the Run (Start) button to build and launch the application directly in your browser.
