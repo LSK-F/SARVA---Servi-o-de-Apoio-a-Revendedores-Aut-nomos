@@ -15,9 +15,9 @@ public partial class Pedido
     [Required]
     public string id_usuario { get; set; }
 
-    // IMPORTANTE: Note que NÃO temos uma propriedade de navegação `public virtual IdentityUser Usuario { get; set; }`
+    // Note que não temos uma propriedade de navegação `public virtual IdentityUser Usuario { get; set; }`
     // porque a entidade IdentityUser pertence a outro DbContext. O EF Core não pode criar
-    // um JOIN entre dois bancos de dados diferentes dessa forma. A ligação é puramente lógica.
+    // um JOIN entre dois bancos de dados diferentes dessa forma. A ligação é lógica.
 
     public int id_empresa { get; set; }
 
