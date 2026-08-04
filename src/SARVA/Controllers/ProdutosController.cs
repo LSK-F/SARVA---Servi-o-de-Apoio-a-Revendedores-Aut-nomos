@@ -143,7 +143,6 @@ namespace SARVA.Controllers
                 data.id_ciclo = ciclo.id;
                 data.pontos = model.pontos;
                 data.flag = model.flag;
-                // id_usuario e id_empresa geralmente não são alterados em uma edição
                 await _db.SaveChangesAsync();
                 return RedirectToAction("CatalogoProdutos", "Produtos", new { idVenda = -1, idEmpresa = -1 });
             }
