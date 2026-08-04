@@ -150,7 +150,6 @@ namespace SARVA.Controllers
 
         public async Task<IActionResult> DetalhesPedido(int id)
         {
-            // 1. UMA ÚNICA CONSULTA EFICIENTE AO BANCO
             // Usamos .Include() e .ThenInclude() para carregar tudo de uma vez, evitando N+1 queries.
             var pedido = await _db.Pedidos
                 .Include(p => p.Item_Pedido)
@@ -163,8 +162,6 @@ namespace SARVA.Controllers
                 return NotFound();
             }
 
-            // 2. LÓGICA DE AGRUPAMENTO (MOVIDA DA VIEW PARA CÁ)
-            // O GroupBy é muito mais eficiente para agrupar e somar os produtos.
             var produtosAgrupados = pedido.Item_Pedido
                 .GroupBy(ip => ip.Item_Venda.Produto.nome)
                 .Select(g => new ProdutoAgrupado
@@ -175,8 +172,6 @@ namespace SARVA.Controllers
                 .OrderBy(p => p.NomeProduto) // Opcional: ordenar por nome
                 .ToList();
 
-            // 3. MONTAR O VIEWMODEL
-            // Criamos o objeto que levará TODOS os dados para a View, sem usar ViewBag.
             var viewModel = new DetalhesPedidoViewModel
             {
                 Pedido = pedido,
